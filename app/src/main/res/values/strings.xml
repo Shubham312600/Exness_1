@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">Exness</string>
+
+    <!-- Splash -->
+    <string name="splash_subtitle">WEB TRADING TERMINAL</string>
+    <string name="splash_connecting">Establishing secure terminal session…</string>
+    <string name="splash_tap_to_enter">Tap anywhere to enter</string>
+
+    <!-- Toolbar & Navigation -->
+    <string name="toolbar_toggle_expand">Open quick trading toolbar</string>
+    <string name="toolbar_toggle_collapse">Collapse quick trading toolbar</string>
+    <string name="toolbar_back">Navigate back</string>
+    <string name="toolbar_forward">Navigate forward</string>
+    <string name="toolbar_reload">Reload terminal</string>
+    <string name="toolbar_home">Return to Exness Web Trading</string>
+    <string name="toolbar_desktop_mode">Toggle desktop chart mode</string>
+    <string name="toolbar_keep_awake">Toggle keep screen awake</string>
+    <string name="toolbar_controls">Open terminal controls and security</string>
+    <string name="press_back_again_to_exit">Press back again to exit Exness</string>
+
+    <!-- Connection & Offline -->
+    <string name="status_online">Connected</string>
+    <string name="status_offline_banner">Connection lost — waiting to reconnect</string>
+    <string name="status_reconnected_banner">Connection restored</string>
+    <string name="offline_title">Terminal Offline</string>
+    <string name="offline_message">Unable to reach Exness Web Trading. Check your Wi-Fi or mobile data connection and try again.</string>
+    <string name="offline_retry_button">Reconnect Terminal</string>
+    <string name="offline_network_active">Network detected — tap to reload</string>
+    <string name="offline_network_unavailable">No internet connection detected</string>
+
+    <!-- Controls & Security Bottom Sheet -->
+    <string name="sheet_title">Terminal Controls</string>
+    <string name="sheet_mode_desktop">Desktop Mode</string>
+    <string name="sheet_mode_mobile">Mobile Mode</string>
+    <string name="sheet_desktop_subtitle">Full multi-chart workspace and wide desktop layout</string>
+    <string name="sheet_keep_awake_title">Keep Screen Awake</string>
+    <string name="sheet_keep_awake_subtitle">Prevent display timeout while monitoring live charts</string>
+    <string name="sheet_security_header">SECURITY &amp; APP LOCK</string>
+    <string name="sheet_app_lock_title">PIN &amp; Biometric Lock</string>
+    <string name="sheet_app_lock_enabled_subtitle">Protects trading terminal on launch and resume</string>
+    <string name="sheet_app_lock_disabled_subtitle">Set a 4-digit PIN to protect your trading session</string>
+    <string name="sheet_biometric_title">Biometric Unlock</string>
+    <string name="sheet_biometric_subtitle">Unlock with fingerprint or face recognition</string>
+    <string name="sheet_biometric_unavailable">Biometrics not enrolled on this device</string>
+    <string name="sheet_change_pin">Change 4-Digit PIN</string>
+    <string name="sheet_lock_now">Lock Terminal Now</string>
+    <string name="sheet_grace_period_title">Auto-Lock Grace Period</string>
+    <string name="sheet_grace_period_subtitle">Allows quick switching to 2FA apps before re-locking</string>
+    <string name="grace_immediate">Instant</string>
+    <string name="grace_30s">30 sec</string>
+    <string name="grace_1m">1 min</string>
+    <string name="grace_5m">5 min</string>
+    <string name="sheet_session_header">TERMINAL SESSION</string>
+    <string name="sheet_open_external">Open in Browser</string>
+    <string name="sheet_clear_cache">Refresh Cache</string>
+    <string name="sheet_cache_cleared">Terminal cache refreshed</string>
+
+    <!-- App Lock & PIN Setup -->
+    <string name="lock_title">Exness Protected</string>
+    <string name="lock_subtitle">Enter your 4-digit PIN to access trading</string>
+    <string name="lock_create_title">Create Security PIN</string>
+    <string name="lock_create_subtitle">Choose a 4-digit PIN to protect Exness</string>
+    <string name="lock_confirm_title">Confirm Security PIN</string>
+    <string name="lock_confirm_subtitle">Re-enter your 4-digit PIN to activate lock</string>
+    <string name="lock_verify_disable_title">Verify PIN to Disable</string>
+    <string name="lock_verify_disable_subtitle">Enter your current PIN to turn off App Lock</string>
+    <string name="lock_change_current_title">Enter Current PIN</string>
+    <string name="lock_change_current_subtitle">Verify your existing PIN before setting a new one</string>
+    <string name="lock_error_wrong_pin">Incorrect PIN. Try again.</string>
+    <string name="lock_error_mismatch">PINs do not match. Start again.</string>
+    <string name="lock_biometric_prompt_title">Unlock Exness</string>
+    <string name="lock_biometric_prompt_subtitle">Verify your identity to access Exness Web Trading</string>
+    <string name="lock_biometric_prompt_negative">Use PIN</string>
+    <string name="lock_use_biometric">Use Biometrics</string>
+    <string name="lock_backspace">Delete digit</string>
+    <string name="lock_cancel">Cancel</string>
+    <string name="popup_window_title">Exness Verification</string>
+    <string name="popup_close">Close popup window</string>
+    <string name="logo_content_description">Exness gold trading emblem</string>
+</resources>

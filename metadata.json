@@ -1,0 +1,6 @@
+{
+  "name": "Exness",
+  "description": "Mobile web trading app for Exness Web Terminal with animated gold splash screen, collapsible quick toolbar, desktop chart mode, screen-awake protection, offline recovery, and biometric/PIN lock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
