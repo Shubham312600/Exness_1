@@ -22,14 +22,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Accept Android SDK licenses
+      - name: Configure Android SDK & accept licenses
         run: |
-          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          echo "ANDROID_SDK_ROOT=${ANDROID_HOME}" >> "$GITHUB_ENV"
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER" --install "platforms;android-36.1" "build-tools;36.0.0" > /dev/null 2>&1 || true
+          fi
 
       - name: Prepare debug keystore
         run: |
           if [ -f debug.keystore.base64 ]; then
-            base64 -d debug.keystore.base64 > debug.keystore
+            tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore
           else
             keytool -genkeypair -v -keystore debug.keystore \
               -storepass android -alias androiddebugkey -keypass android \
@@ -42,26 +47,31 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Build complete Exness APK
+        run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Rename APK for download
-        run: cp app/build/outputs/apk/debug/app-debug.apk Exness.apk
+      - name: Package Exness.apk
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Exness.apk
+          ls -lh Exness.apk
 
-      - name: Upload APK artifact
+      - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: Exness-APK
           path: Exness.apk
 
-      - name: Publish APK to GitHub Releases
+      - name: Publish Exness.apk to GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          RELEASE_NOTES="Complete installable Android APK for Exness Web Trading (commit ${GITHUB_SHA::7}). Tap **Exness.apk** under Assets to download and install on your Android device."
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest Exness.apk --clobber
+            gh release edit latest --title "Exness Android APK" --notes "$RELEASE_NOTES" --latest
           else
             gh release create latest Exness.apk \
               --title "Exness Android APK" \
-              --notes "Latest automated build of the Exness Web Trading Android APK."
+              --notes "$RELEASE_NOTES" \
+              --latest
           fi
